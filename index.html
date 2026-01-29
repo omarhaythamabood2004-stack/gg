@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gun Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="ui-layer">
+        <div id="score">Score: 0</div>
+        <div id="level">Level: 1</div>
+        <div id="ammo">Ammo: 15 / 15</div>
+        <div id="ability-display"></div>
+        <div id="auth-container">
+            <button id="login-btn">Login with Google</button>
+            <div id="user-profile" style="display: none;">
+                <span id="user-name"></span>
+                <span id="high-score-display"> | Best: 0</span>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </div>
+        <div id="health-bar-container">
+            <div id="health-fill"></div>
+        </div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        window.firebaseModules = { initializeApp, getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, getFirestore, doc, getDoc, setDoc };
+    </script>
+    <script src="game.js"></script>
+</body>
+
+</html>
